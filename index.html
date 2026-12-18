@@ -22,11 +22,22 @@
             overflow: hidden;
             background-color: #FFFFFF; 
         }
+        /* Área branca que acompanha o espaço seguro do topo no iPhone. */
+        .safe-area-top {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: env(safe-area-inset-top, 0px);
+            background: #FFFFFF;
+            z-index: 10;
+            pointer-events: none;
+        }
         .iframe-container {
             position: absolute;
-            top: max(0px);
-            left: env(safe-area-inset-left);
-            right: env(safe-area-inset-right);
+            top: env(safe-area-inset-top, 0px);
+            left: env(safe-area-inset-left, 0px);
+            right: env(safe-area-inset-right, 0px);
             bottom: 0;
         }
         iframe {
@@ -38,6 +49,7 @@
     </style>
 </head>
 <body>
+    <div class="safe-area-top" aria-hidden="true"></div>
     <div class="iframe-container">
         <iframe src="https://script.google.com/macros/s/AKfycbwfDyr4RSInSWuFKy57zK-5Ss0Pn8aMWBAPuX_yEU4F7xIQ8lq41Ruwy-KvcNEMXi7IHg/exec" allowfullscreen></iframe>
     </div>
